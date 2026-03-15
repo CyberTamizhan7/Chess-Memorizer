@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chess Trainer Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: #f5f0e8;
+            font-family: "DM Sans", sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Chessboard background pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-conic-gradient(#e0d8c8 0% 25%, transparent 0% 50%);
+            background-size: 60px 60px;
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: #1a1a1a;
+            border-radius: 2vw;
+            padding: 4vw 5vw;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            min-width: 40vw;
+            animation: fadeUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        .chess-icon {
+            font-size: 5vw;
+            display: block;
+            margin-bottom: 1vw;
+        }
+
+        h1 {
+            font-size: 3vw;
+            font-weight: 700;
+            color: #f5f0e8;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5vw;
+        }
+
+        #welcome {
+            font-size: 1.3vw;
+            color: #888;
+            margin-bottom: 3vw;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: #333;
+            margin-bottom: 3vw;
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1vw;
+        }
+
+        .trainer-btn {
+            display: flex;
+            align-items: center;
+            gap: 1.2vw;
+            background: #f5f0e8;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 1vw;
+            padding: 1.2vw 2vw;
+            font-size: 1.5vw;
+            font-family: "DM Sans", sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+            text-align: left;
+        }
+
+        .trainer-btn:hover {
+            background: #fff;
+            transform: scale(1.03);
+        }
+
+        .trainer-btn:active {
+            transform: scale(0.97);
+        }
+
+        .trainer-btn .btn-icon {
+            font-size: 2vw;
+            flex-shrink: 0;
+        }
+
+        .trainer-btn .btn-label {
+            flex: 1;
+        }
+
+        .trainer-btn .btn-arrow {
+            font-size: 1.2vw;
+            color: #888;
+        }
+
+        .btn-coming-soon {
+            background: #222;
+            color: #555;
+            cursor: not-allowed;
+        }
+
+        .btn-coming-soon:hover {
+            background: #222;
+            transform: none;
+        }
+
+        .btn-coming-soon .btn-arrow {
+            font-size: 1vw;
+            color: #444;
+            font-weight: 400;
+            font-family: "DM Mono", monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card { padding: 8vw; min-width: 85vw; border-radius: 5vw; }
+            h1 { font-size: 7vw; }
+            #welcome { font-size: 3.5vw; margin-bottom: 6vw; }
+            .chess-icon { font-size: 12vw; }
+            .trainer-btn { font-size: 4vw; padding: 3.5vw 4vw; border-radius: 3vw; gap: 3vw; }
+            .trainer-btn .btn-icon { font-size: 5vw; }
+            .trainer-btn .btn-arrow { font-size: 3vw; }
+            .btn-grid { gap: 3vw; }
+            .divider { margin-bottom: 6vw; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="chess-icon">♟️</span>
+    <h1>Chess Trainer</h1>
+    <p id="welcome">Welcome back!</p>
+    <div class="divider"></div>
+    <div class="btn-grid">
+        <button class="trainer-btn" id="colorTrainerBtn">
+            <span class="btn-icon">🎨</span>
+            <span class="btn-label">Colour Trainer</span>
+            <span class="btn-arrow">→</span>
+        </button>
+        <button class="trainer-btn btn-coming-soon">
+            <span class="btn-icon">♞</span>
+            <span class="btn-label">Coordinate Trainer</span>
+            <span class="btn-arrow">coming soon</span>
+        </button>
+        <button class="trainer-btn btn-coming-soon">
+            <span class="btn-icon">📖</span>
+            <span class="btn-label">Opening Trainer</span>
+            <span class="btn-arrow">coming soon</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    const username = localStorage.getItem("username");
+    if (username) {
+        document.getElementById("welcome").innerText = "Welcome back, " + username + "!";
+    }
+
+    document.getElementById("colorTrainerBtn").addEventListener("click", () => {
+        window.location.href = "color_trainer.html";
+    });
+</script>
+
+</body>
+</html>

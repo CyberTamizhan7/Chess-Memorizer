@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Chess Color Trainer</title>
+        <link rel="stylesheet" href="/static/css/style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div id="countdown">3</div>
+        <div id="container">
+            <h1 id="heading">Chess Colour Trainer</h1>
+            <div id="timer">01:00</div>
+            <div id="life_container">
+                <img src="static/assets/life.jpg" class="life" id="life1">
+                <img src="static/assets/life.jpg" class="life" id="life2">
+                <img src="static/assets/life.jpg" class="life" id="life3">
+            </div>
+            <div id="question_container">
+                <button id="left_button" class="ans_button" onclick="left_button_click()">d4</button>
+                <button id="right_button" class="ans_button" onclick="right_button_click()">d4</button>
+            </div>
+            <p id="score">0</p>
+        </div>
+        <div id="result_container">
+            <h1 id="heading">Chess Colour Trainer</h1>
+            <p id="l_result">Result</p>
+            <div class="result_flex">
+                <p id="l_username">Username</p>
+                <p id="r_username" class="result_elements"></p>
+            </div>
+            <div class="result_flex">
+                <p id="l_time_spent">Time Taken</p>
+                <p id="r_time_spent" class="result_elements"></p>
+            </div>
+            <div class="result_flex">
+                <p id="l_score">Score</p>
+                <p id="r_score" class="result_elements"></p>
+            </div>
+            <button id="retake" onclick="window.location.reload()" title="Retake">Retake</button>
+
+        </div>
+
+        <script src="/static/js/script.js"></script>
+
+    </body>
+</html>
